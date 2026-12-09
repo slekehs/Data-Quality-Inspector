@@ -1,0 +1,31 @@
+evaluation_id,expected_labels,rationale
+E01,duplicate_pair,E01 and E14 repeat the full pair with the same valid score.
+E02,,E07 shares its response and E08 shares its prompt. Each full pair is different. Rating 5 is valid.
+E03,duplicate_pair|conflicting_rating,E03 and E21 repeat the full pair with valid scores 4 and 2.
+E04,,The answer differs from E03 and E21 despite the shared prompt.
+E05,duplicate_pair|conflicting_rating,"E05, E17 and E29 share the full pair. Scores 4, 2 and 4 put every member in the conflicting group."
+E06,out_of_range,Score 0 is below the inclusive minimum of 1.
+E07,,The response matches E02 but the prompt differs.
+E08,,The prompt matches E02 but the response differs.
+E09,duplicate_pair|out_of_range,"Matches E24 on prompt and response. Score 7 is above 5. Only E24 supplies a valid score, so there is no conflict between valid scores."
+E10,,Distinct full pair with a valid score at the upper boundary.
+E11,,Distinct full pair with a valid score at the lower boundary. An incorrect answer can legitimately receive a 1.
+E12,,Distinct full pair with an in-range score.
+E13,,Distinct full pair with an in-range score.
+E14,duplicate_pair,Matches E01 despite the different explanation. Both scores are 5.
+E15,,Distinct full pair with an in-range score.
+E16,,Distinct full pair with an in-range score.
+E17,duplicate_pair|conflicting_rating,The full pair matches E05 and E29. The valid score 2 differs from their 4s.
+E18,,Distinct full pair with an in-range score.
+E19,,"Similar subject to E01 and E14, but a different prompt and response."
+E20,,Distinct full pair with an in-range score.
+E21,duplicate_pair|conflicting_rating,Matches E03 on prompt and response. Valid scores 2 and 4 disagree.
+E22,,Distinct full pair with an in-range score.
+E23,,"The charger prompt repeats, but the response specifies a return location and is different."
+E24,duplicate_pair,Matches E09 on prompt and response. Its own score is valid and the other score is out of range.
+E25,,Distinct full pair with an in-range score.
+E26,out_of_range,Score 6 is above the inclusive maximum of 5.
+E27,,Distinct full pair with an in-range score.
+E28,,Similar subject to the charger reminder but a different prompt and response.
+E29,duplicate_pair|conflicting_rating,"The score agrees with E05 but another group member, E17, gave the identical pair a 2."
+E30,,Distinct full pair with an in-range score.

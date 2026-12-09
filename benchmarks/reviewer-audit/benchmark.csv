@@ -1,0 +1,31 @@
+evaluation_id,prompt,response,rating,explanation
+E01,Name the two columns needed to log a shipment arrival.,Shipment ID and arrival time.,5,Names both requested fields.
+E02,What time is 14:30 on a 12-hour clock?,2:30 PM.,5,Converts the time accurately.
+E03,How should a packer mark an item that is missing from a tote?,Mark the item missing on the packing list.,4,Gives a usable first step.
+E04,How should a packer mark an item that is missing from a tote?,Record the missing item ID and notify the shift lead.,5,Specifies the entry and who should see it.
+E05,Suggest a short reminder for returning a borrowed charger.,Please return the charger by Friday.,4,Includes a deadline but no return location.
+E06,Suggest a concise label for a folder of paid invoices.,Paid invoices.,0,The label is concise and clear.
+E07,What time is half past two in the afternoon?,2:30 PM.,5,Uses the requested time format.
+E08,What time is 14:30 on a 12-hour clock?,Half past two in the afternoon.,4,Gives the right time in words.
+E09,Give one way to keep paper receipts in date order.,Sort them by the printed transaction date.,7,Offers a clear rule for ordering.
+E10,A tray holds eight badges. How many fit in three full trays?,24 badges.,5,Multiplies the tray count correctly.
+E11,A tray holds eight badges. How many fit in four full trays?,Eight badges.,1,Repeats the per-tray count and misses the total.
+E12,Make the instruction 'close the gate' more polite.,Please close the gate behind you.,5,Keeps the requested action clear.
+E13,Write a short subject line announcing a changed meeting room.,New room for today's meeting.,4,States the change without naming a room.
+E14,Name the two columns needed to log a shipment arrival.,Shipment ID and arrival time.,5,Both requested pieces of information are present.
+E15,Which comes first in ascending order: 9 or 12?,9.,5,Identifies the smaller number.
+E16,Suggest a useful column for tracking loaned tools.,Return due date.,4,Identifies a field used for follow-up.
+E17,Suggest a short reminder for returning a borrowed charger.,Please return the charger by Friday.,2,Leaves the borrower to work out where it goes.
+E18,Turn 'pause the timer' into a two-word button label.,Pause timer.,5,Uses the requested two words.
+E19,Name a second field to track beside a shipment ID.,Arrival time.,4,Supplies a concrete field.
+E20,What is one reason to add a date to a maintenance note?,It shows when the work was performed.,5,Explains the purpose of dating the entry.
+E21,How should a packer mark an item that is missing from a tote?,Mark the item missing on the packing list.,2,Omits the quantity and the escalation step.
+E22,Which unit would you use for the length of a pencil?,Centimeters.,5,Gives a sensible unit of length.
+E23,Suggest a short reminder for returning a borrowed charger.,Please leave the charger at reception by Friday.,5,Specifies both time and place.
+E24,Give one way to keep paper receipts in date order.,Sort them by the printed transaction date.,3,Offers one reasonable organizing rule.
+E25,Spell the month that follows September.,October.,5,Names the correct month.
+E26,Suggest a one-word label for completed tasks.,Done.,6,Offers a short label that fits a task board.
+E27,Which button restarts a paused countdown: Resume or Reset?,Resume.,5,Selects the button that continues the countdown.
+E28,Rewrite 'return the cable Fri.' as a complete sentence.,Please return the cable on Friday.,5,Expands the abbreviation and adds a verb phrase.
+E29,Suggest a short reminder for returning a borrowed charger.,Please return the charger by Friday.,4,Brief and actionable for someone who knows the return location.
+E30,How many labels remain after using two from a sheet of ten?,Eight labels.,5,Subtracts the labels used from the original count.

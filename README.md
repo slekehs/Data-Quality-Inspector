@@ -4,6 +4,20 @@ A local tool for checking AI-evaluation datasets, with a browser interface and a
 
 The inspector checks explicit rules. It does not decide whether an answer is factually correct or deserves its rating.
 
+## Reproduce the 30-record audit
+
+The inspector matched a pre-labeled answer key on **30 synthetic evaluation records**. It queued all **11** records marked for review, left all **19** clean controls unflagged, and matched **17** expected reasons across exact repeats, conflicting valid scores, and ratings outside the 1–5 scale.
+
+Run from the repository root with Python 3.11 or newer:
+
+```sh
+python3 benchmarks/reviewer-audit/run.py
+```
+
+[Benchmark and results](benchmarks/reviewer-audit/) · [Sample data](benchmarks/reviewer-audit/benchmark.csv) · [Answer key](benchmarks/reviewer-audit/answer_key.csv)
+
+![Review queue from the 30-record synthetic benchmark](benchmarks/reviewer-audit/review-queue.png)
+
 ## Open the app without a terminal
 
 Open the downloaded project folder in Finder and double-click **Data Quality Inspector.app**. Python 3.11 or newer is required. The app starts the Inspector and opens it in your default browser. Finder may display the app as **Data Quality Inspector**. Keep it in the project folder alongside `launch_gui.py` and `dqi/`.
