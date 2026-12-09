@@ -1,0 +1,708 @@
+{
+  "status": "issues_found",
+  "input_format": "csv",
+  "total_records": 30,
+  "affected_records": 3,
+  "finding_count": 3,
+  "skipped_check_count": 0,
+  "config": {
+    "columns": {
+      "evaluation_id": "evaluation_id",
+      "response": "response",
+      "rating": "rating",
+      "explanation": "explanation"
+    },
+    "required": [
+      "evaluation_id",
+      "response",
+      "rating"
+    ],
+    "unique_id": true,
+    "numeric_rating": true,
+    "rating_range": [
+      1,
+      5
+    ]
+  },
+  "rating_summaries": [
+    {
+      "field": "rating",
+      "rules": {
+        "required": true,
+        "numeric": true,
+        "integer": false,
+        "range": [
+          1,
+          5
+        ]
+      },
+      "counts": {
+        "total": 30,
+        "missing": 0,
+        "invalid_numeric": 0,
+        "non_integer": 0,
+        "out_of_range": 3,
+        "valid": 27,
+        "findings": 3,
+        "skipped_checks": 0
+      },
+      "statistics": {
+        "count": 27,
+        "minimum": 1,
+        "maximum": 5,
+        "mean": 4.296296
+      },
+      "distribution": [
+        {
+          "value": 1,
+          "count": 1
+        },
+        {
+          "value": 2,
+          "count": 2
+        },
+        {
+          "value": 3,
+          "count": 1
+        },
+        {
+          "value": 4,
+          "count": 7
+        },
+        {
+          "value": 5,
+          "count": 16
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "record": 6,
+      "source_line": 7,
+      "field": "rating",
+      "value": "0",
+      "rule": "range",
+      "reason": "Expected a value from 1 to 5, inclusive.",
+      "related_records": [],
+      "field_present": true,
+      "value_type": "string"
+    },
+    {
+      "record": 9,
+      "source_line": 10,
+      "field": "rating",
+      "value": "7",
+      "rule": "range",
+      "reason": "Expected a value from 1 to 5, inclusive.",
+      "related_records": [],
+      "field_present": true,
+      "value_type": "string"
+    },
+    {
+      "record": 26,
+      "source_line": 27,
+      "field": "rating",
+      "value": "6",
+      "rule": "range",
+      "reason": "Expected a value from 1 to 5, inclusive.",
+      "related_records": [],
+      "field_present": true,
+      "value_type": "string"
+    }
+  ],
+  "skipped_checks": [],
+  "audit": {
+    "options": {
+      "prompt_field": "prompt",
+      "response_field": "response",
+      "duplicates": true,
+      "conflicts": true,
+      "review_thresholds": {},
+      "coverage": null,
+      "rule_origin": "custom"
+    },
+    "provenance": {
+      "rule_origin": "custom",
+      "structural_rules": "The report's config is the exact structural-rule snapshot. rule_origin is the selected UI profile label; it does not authenticate the input dataset or establish that its original rubric was verified.",
+      "review_thresholds": "These are explicit user-selected or tool-default review-priority heuristics recorded in audit.options.review_thresholds, not official dataset thresholds or a dataset-wide pass/fail rubric.",
+      "rating_evidence": "All displayed scores come from the input file. No model or human regraded the responses during this audit."
+    },
+    "check_status": [
+      {
+        "check": "exact_duplicates",
+        "status": "completed",
+        "eligible_records": 30,
+        "skipped_records": 0,
+        "reason": "Compared exact, nonblank prompt and response strings without trimming, case folding, or paraphrase matching."
+      },
+      {
+        "check": "rating_conflicts",
+        "status": "completed",
+        "eligible_records": 30,
+        "skipped_records": 0,
+        "reason": "Compared exact, nonblank prompt and response strings without trimming, case folding, or paraphrase matching. Only values satisfying the selected rating rules participated in score comparisons.",
+        "eligible_values": 27,
+        "skipped_values": 3
+      },
+      {
+        "check": "review_thresholds",
+        "status": "not_selected",
+        "eligible_values": 0,
+        "skipped_values": 0,
+        "matched_values": 0,
+        "reason": "No source-score review thresholds were selected."
+      },
+      {
+        "check": "category_coverage",
+        "status": "not_selected",
+        "eligible_records": 0,
+        "skipped_records": 0,
+        "reason": "No categorical coverage field was selected."
+      },
+      {
+        "check": "annotator_agreement",
+        "status": "not_assessed",
+        "reason": "No per-annotator identity and rating schema was configured; repeated-record conflicts are not an inter-annotator agreement statistic."
+      },
+      {
+        "check": "split_leakage",
+        "status": "not_assessed",
+        "reason": "Only one input file was supplied; overlap between training and evaluation splits was not assessed."
+      }
+    ],
+    "limitations": [
+      "Exact duplicate and score-conflict observations require contextual review; repeated annotations can be legitimate.",
+      "Prompt/response correctness, instruction following, and rubric alignment were not semantically evaluated.",
+      "Coverage compares observed labels with the configured expectations; it does not prove that the dataset represents a target population.",
+      "Source-score examples show existing labels only. Higher complexity or verbosity is not inherently better.",
+      "Related-record lists inside review reasons preview at most 20 records. Full duplicate and conflict group membership is retained in the group details."
+    ],
+    "duplicate_groups": [
+      {
+        "group_id": "duplicate-1",
+        "records": [
+          1,
+          14
+        ],
+        "record_count": 2
+      },
+      {
+        "group_id": "duplicate-2",
+        "records": [
+          3,
+          21
+        ],
+        "record_count": 2
+      },
+      {
+        "group_id": "duplicate-3",
+        "records": [
+          5,
+          17,
+          29
+        ],
+        "record_count": 3
+      },
+      {
+        "group_id": "duplicate-4",
+        "records": [
+          9,
+          24
+        ],
+        "record_count": 2
+      }
+    ],
+    "duplicate_group_count": 4,
+    "duplicate_record_count": 9,
+    "conflict_groups": [
+      {
+        "group_id": "conflict-1",
+        "records": [
+          3,
+          21
+        ],
+        "record_count": 2,
+        "pair_records": [
+          3,
+          21
+        ],
+        "differences": [
+          {
+            "field": "rating",
+            "values": [
+              {
+                "value": 2,
+                "records": [
+                  21
+                ]
+              },
+              {
+                "value": 4,
+                "records": [
+                  3
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group_id": "conflict-2",
+        "records": [
+          5,
+          17,
+          29
+        ],
+        "record_count": 3,
+        "pair_records": [
+          5,
+          17,
+          29
+        ],
+        "differences": [
+          {
+            "field": "rating",
+            "values": [
+              {
+                "value": 2,
+                "records": [
+                  17
+                ]
+              },
+              {
+                "value": 4,
+                "records": [
+                  5,
+                  29
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "conflict_group_count": 2,
+    "conflict_record_count": 5,
+    "coverage": null,
+    "review_queue": [
+      {
+        "record": 6,
+        "source_line": 7,
+        "prompt": "Suggest a concise label for a folder of paid invoices.",
+        "response": "Paid invoices.",
+        "ratings": {
+          "rating": "0"
+        },
+        "evaluation_id": "E06",
+        "priority": "high",
+        "reasons": [
+          {
+            "kind": "data_error",
+            "field": "rating",
+            "observed": "0",
+            "rule": "range",
+            "reason": "Expected a value from 1 to 5, inclusive.",
+            "action": "Compare this value with the source rating scale and rubric version. Correct a transcription error or update the selected bounds if a different scale is intended.",
+            "related_records": [],
+            "related_record_count": 0,
+            "related_records_truncated": false,
+            "field_present": true
+          }
+        ]
+      },
+      {
+        "record": 9,
+        "source_line": 10,
+        "prompt": "Give one way to keep paper receipts in date order.",
+        "response": "Sort them by the printed transaction date.",
+        "ratings": {
+          "rating": "7"
+        },
+        "evaluation_id": "E09",
+        "priority": "high",
+        "reasons": [
+          {
+            "kind": "data_error",
+            "field": "rating",
+            "observed": "7",
+            "rule": "range",
+            "reason": "Expected a value from 1 to 5, inclusive.",
+            "action": "Compare this value with the source rating scale and rubric version. Correct a transcription error or update the selected bounds if a different scale is intended.",
+            "related_records": [],
+            "related_record_count": 0,
+            "related_records_truncated": false,
+            "field_present": true
+          },
+          {
+            "kind": "duplicate",
+            "field": "prompt + response",
+            "observed": {
+              "matching_record_count": 2
+            },
+            "rule": "exact_prompt_response",
+            "reason": "The exact prompt and response also occur in other records. Repeated prompts with different responses are not flagged.",
+            "action": "Confirm whether these copies are intended (for example, separate annotations) before removing or combining them.",
+            "related_records": [
+              9,
+              24
+            ],
+            "related_record_count": 2,
+            "related_records_truncated": false,
+            "group_id": "duplicate-4"
+          }
+        ]
+      },
+      {
+        "record": 26,
+        "source_line": 27,
+        "prompt": "Suggest a one-word label for completed tasks.",
+        "response": "Done.",
+        "ratings": {
+          "rating": "6"
+        },
+        "evaluation_id": "E26",
+        "priority": "high",
+        "reasons": [
+          {
+            "kind": "data_error",
+            "field": "rating",
+            "observed": "6",
+            "rule": "range",
+            "reason": "Expected a value from 1 to 5, inclusive.",
+            "action": "Compare this value with the source rating scale and rubric version. Correct a transcription error or update the selected bounds if a different scale is intended.",
+            "related_records": [],
+            "related_record_count": 0,
+            "related_records_truncated": false,
+            "field_present": true
+          }
+        ]
+      },
+      {
+        "record": 1,
+        "source_line": 2,
+        "prompt": "Name the two columns needed to log a shipment arrival.",
+        "response": "Shipment ID and arrival time.",
+        "ratings": {
+          "rating": "5"
+        },
+        "evaluation_id": "E01",
+        "priority": "medium",
+        "reasons": [
+          {
+            "kind": "duplicate",
+            "field": "prompt + response",
+            "observed": {
+              "matching_record_count": 2
+            },
+            "rule": "exact_prompt_response",
+            "reason": "The exact prompt and response also occur in other records. Repeated prompts with different responses are not flagged.",
+            "action": "Confirm whether these copies are intended (for example, separate annotations) before removing or combining them.",
+            "related_records": [
+              1,
+              14
+            ],
+            "related_record_count": 2,
+            "related_records_truncated": false,
+            "group_id": "duplicate-1"
+          }
+        ]
+      },
+      {
+        "record": 3,
+        "source_line": 4,
+        "prompt": "How should a packer mark an item that is missing from a tote?",
+        "response": "Mark the item missing on the packing list.",
+        "ratings": {
+          "rating": "4"
+        },
+        "evaluation_id": "E03",
+        "priority": "medium",
+        "reasons": [
+          {
+            "kind": "duplicate",
+            "field": "prompt + response",
+            "observed": {
+              "matching_record_count": 2
+            },
+            "rule": "exact_prompt_response",
+            "reason": "The exact prompt and response also occur in other records. Repeated prompts with different responses are not flagged.",
+            "action": "Confirm whether these copies are intended (for example, separate annotations) before removing or combining them.",
+            "related_records": [
+              3,
+              21
+            ],
+            "related_record_count": 2,
+            "related_records_truncated": false,
+            "group_id": "duplicate-2"
+          },
+          {
+            "kind": "conflicting_rating",
+            "field": "rating",
+            "observed": "4",
+            "rule": "same_pair_different_ratings",
+            "reason": "Identical prompt and response text has different valid source ratings for this attribute. This may reflect legitimate annotator disagreement.",
+            "action": "Compare the matching records, rubric version, and annotation provenance before deciding whether any rating needs correction.",
+            "related_records": [
+              3,
+              21
+            ],
+            "related_record_count": 2,
+            "related_records_truncated": false,
+            "group_id": "conflict-1"
+          }
+        ]
+      },
+      {
+        "record": 5,
+        "source_line": 6,
+        "prompt": "Suggest a short reminder for returning a borrowed charger.",
+        "response": "Please return the charger by Friday.",
+        "ratings": {
+          "rating": "4"
+        },
+        "evaluation_id": "E05",
+        "priority": "medium",
+        "reasons": [
+          {
+            "kind": "duplicate",
+            "field": "prompt + response",
+            "observed": {
+              "matching_record_count": 3
+            },
+            "rule": "exact_prompt_response",
+            "reason": "The exact prompt and response also occur in other records. Repeated prompts with different responses are not flagged.",
+            "action": "Confirm whether these copies are intended (for example, separate annotations) before removing or combining them.",
+            "related_records": [
+              5,
+              17,
+              29
+            ],
+            "related_record_count": 3,
+            "related_records_truncated": false,
+            "group_id": "duplicate-3"
+          },
+          {
+            "kind": "conflicting_rating",
+            "field": "rating",
+            "observed": "4",
+            "rule": "same_pair_different_ratings",
+            "reason": "Identical prompt and response text has different valid source ratings for this attribute. This may reflect legitimate annotator disagreement.",
+            "action": "Compare the matching records, rubric version, and annotation provenance before deciding whether any rating needs correction.",
+            "related_records": [
+              5,
+              17,
+              29
+            ],
+            "related_record_count": 3,
+            "related_records_truncated": false,
+            "group_id": "conflict-2"
+          }
+        ]
+      },
+      {
+        "record": 14,
+        "source_line": 15,
+        "prompt": "Name the two columns needed to log a shipment arrival.",
+        "response": "Shipment ID and arrival time.",
+        "ratings": {
+          "rating": "5"
+        },
+        "evaluation_id": "E14",
+        "priority": "medium",
+        "reasons": [
+          {
+            "kind": "duplicate",
+            "field": "prompt + response",
+            "observed": {
+              "matching_record_count": 2
+            },
+            "rule": "exact_prompt_response",
+            "reason": "The exact prompt and response also occur in other records. Repeated prompts with different responses are not flagged.",
+            "action": "Confirm whether these copies are intended (for example, separate annotations) before removing or combining them.",
+            "related_records": [
+              1,
+              14
+            ],
+            "related_record_count": 2,
+            "related_records_truncated": false,
+            "group_id": "duplicate-1"
+          }
+        ]
+      },
+      {
+        "record": 17,
+        "source_line": 18,
+        "prompt": "Suggest a short reminder for returning a borrowed charger.",
+        "response": "Please return the charger by Friday.",
+        "ratings": {
+          "rating": "2"
+        },
+        "evaluation_id": "E17",
+        "priority": "medium",
+        "reasons": [
+          {
+            "kind": "duplicate",
+            "field": "prompt + response",
+            "observed": {
+              "matching_record_count": 3
+            },
+            "rule": "exact_prompt_response",
+            "reason": "The exact prompt and response also occur in other records. Repeated prompts with different responses are not flagged.",
+            "action": "Confirm whether these copies are intended (for example, separate annotations) before removing or combining them.",
+            "related_records": [
+              5,
+              17,
+              29
+            ],
+            "related_record_count": 3,
+            "related_records_truncated": false,
+            "group_id": "duplicate-3"
+          },
+          {
+            "kind": "conflicting_rating",
+            "field": "rating",
+            "observed": "2",
+            "rule": "same_pair_different_ratings",
+            "reason": "Identical prompt and response text has different valid source ratings for this attribute. This may reflect legitimate annotator disagreement.",
+            "action": "Compare the matching records, rubric version, and annotation provenance before deciding whether any rating needs correction.",
+            "related_records": [
+              5,
+              17,
+              29
+            ],
+            "related_record_count": 3,
+            "related_records_truncated": false,
+            "group_id": "conflict-2"
+          }
+        ]
+      },
+      {
+        "record": 21,
+        "source_line": 22,
+        "prompt": "How should a packer mark an item that is missing from a tote?",
+        "response": "Mark the item missing on the packing list.",
+        "ratings": {
+          "rating": "2"
+        },
+        "evaluation_id": "E21",
+        "priority": "medium",
+        "reasons": [
+          {
+            "kind": "duplicate",
+            "field": "prompt + response",
+            "observed": {
+              "matching_record_count": 2
+            },
+            "rule": "exact_prompt_response",
+            "reason": "The exact prompt and response also occur in other records. Repeated prompts with different responses are not flagged.",
+            "action": "Confirm whether these copies are intended (for example, separate annotations) before removing or combining them.",
+            "related_records": [
+              3,
+              21
+            ],
+            "related_record_count": 2,
+            "related_records_truncated": false,
+            "group_id": "duplicate-2"
+          },
+          {
+            "kind": "conflicting_rating",
+            "field": "rating",
+            "observed": "2",
+            "rule": "same_pair_different_ratings",
+            "reason": "Identical prompt and response text has different valid source ratings for this attribute. This may reflect legitimate annotator disagreement.",
+            "action": "Compare the matching records, rubric version, and annotation provenance before deciding whether any rating needs correction.",
+            "related_records": [
+              3,
+              21
+            ],
+            "related_record_count": 2,
+            "related_records_truncated": false,
+            "group_id": "conflict-1"
+          }
+        ]
+      },
+      {
+        "record": 24,
+        "source_line": 25,
+        "prompt": "Give one way to keep paper receipts in date order.",
+        "response": "Sort them by the printed transaction date.",
+        "ratings": {
+          "rating": "3"
+        },
+        "evaluation_id": "E24",
+        "priority": "medium",
+        "reasons": [
+          {
+            "kind": "duplicate",
+            "field": "prompt + response",
+            "observed": {
+              "matching_record_count": 2
+            },
+            "rule": "exact_prompt_response",
+            "reason": "The exact prompt and response also occur in other records. Repeated prompts with different responses are not flagged.",
+            "action": "Confirm whether these copies are intended (for example, separate annotations) before removing or combining them.",
+            "related_records": [
+              9,
+              24
+            ],
+            "related_record_count": 2,
+            "related_records_truncated": false,
+            "group_id": "duplicate-4"
+          }
+        ]
+      },
+      {
+        "record": 29,
+        "source_line": 30,
+        "prompt": "Suggest a short reminder for returning a borrowed charger.",
+        "response": "Please return the charger by Friday.",
+        "ratings": {
+          "rating": "4"
+        },
+        "evaluation_id": "E29",
+        "priority": "medium",
+        "reasons": [
+          {
+            "kind": "duplicate",
+            "field": "prompt + response",
+            "observed": {
+              "matching_record_count": 3
+            },
+            "rule": "exact_prompt_response",
+            "reason": "The exact prompt and response also occur in other records. Repeated prompts with different responses are not flagged.",
+            "action": "Confirm whether these copies are intended (for example, separate annotations) before removing or combining them.",
+            "related_records": [
+              5,
+              17,
+              29
+            ],
+            "related_record_count": 3,
+            "related_records_truncated": false,
+            "group_id": "duplicate-3"
+          },
+          {
+            "kind": "conflicting_rating",
+            "field": "rating",
+            "observed": "4",
+            "rule": "same_pair_different_ratings",
+            "reason": "Identical prompt and response text has different valid source ratings for this attribute. This may reflect legitimate annotator disagreement.",
+            "action": "Compare the matching records, rubric version, and annotation provenance before deciding whether any rating needs correction.",
+            "related_records": [
+              5,
+              17,
+              29
+            ],
+            "related_record_count": 3,
+            "related_records_truncated": false,
+            "group_id": "conflict-2"
+          }
+        ]
+      }
+    ],
+    "review_record_count": 11,
+    "review_reason_count": 17,
+    "threshold_match_count": 0,
+    "positively_rated_examples": []
+  }
+}

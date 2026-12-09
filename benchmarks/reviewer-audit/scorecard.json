@@ -1,0 +1,35 @@
+{
+  "records": 30,
+  "queued_records": {
+    "true_positive": 11,
+    "false_positive": 0,
+    "false_negative": 0,
+    "unexpected": [],
+    "missed": [],
+    "true_negative": 19
+  },
+  "reasons_by_record": {
+    "conflicting_rating": {
+      "true_positive": 5,
+      "false_positive": 0,
+      "false_negative": 0,
+      "unexpected": [],
+      "missed": []
+    },
+    "duplicate_pair": {
+      "true_positive": 9,
+      "false_positive": 0,
+      "false_negative": 0,
+      "unexpected": [],
+      "missed": []
+    },
+    "out_of_range": {
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_negative": 0,
+      "unexpected": [],
+      "missed": []
+    }
+  },
+  "exact_match": true
+}
